@@ -11,12 +11,12 @@
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:#f8faff;min-height:100svh;display:flex;flex-direction:column}
 a{color:inherit;text-underline-offset:4px}a:hover{color:var(--blue)}a:focus-visible,summary:focus-visible{outline:3px solid #5187fc;outline-offset:6px}
 header,main,footer{width:min(90%,1440px);margin-inline:auto}
-header,footer,.brand,.notes,.cta{display:flex;align-items:center}
+header,footer,.brand,.cta{display:flex;align-items:center}
 header,footer{justify-content:space-between}
 header{height:92px;border-bottom:1px solid var(--line)}
 .brand{font-size:23px;font-weight:720;letter-spacing:-.8px;gap:11px}
-.notes{font-size:15px;gap:8px;font-weight:580;text-decoration:none}
-.notes svg{width:17px}
+
+
 main{display:grid;grid-template-columns:37% 59%;gap:4%;align-items:center;flex:1;padding:clamp(54px,8vh,118px) 0}
 h1{font-size:clamp(42px,4.4vw,70px);font-weight:720;line-height:1.19;letter-spacing:-.045em;padding-block:5px;margin:0 0 19px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--blue)}
@@ -29,17 +29,13 @@ figure{margin:0;min-width:0}
 figure img{width:100%;height:auto;display:block;border-radius:13px;box-shadow:0 25px 52px #18295326,0 6px 12px #11214f14}
 figure a{display:block;cursor:zoom-in}
 footer{padding:21px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);gap:30px}
-summary{font-weight:600;cursor:pointer}
-details[open]{max-width:610px}
-details div{padding-top:10px}
 @media(max-width:940px){main{grid-template-columns:1fr;gap:42px;padding:48px 0}article{text-align:center}p,.cta{margin-inline:auto}p{max-width:535px;margin-bottom:24px}figure{max-width:760px;margin:auto}h1{font-size:clamp(38px,7vw,56px);margin:0 auto 17px;max-width:540px}header{height:74px}footer{align-items:flex-start;flex-wrap:wrap;gap:12px}}
-@media(max-width:520px){header,main,footer{width:89%}.brand{font-size:19px;gap:8px}.brand img{width:30px;height:30px}.notes{font-size:13px;gap:3px}.cta{justify-content:center;width:100%;padding:14px 8px}figure img{border-radius:7px}.meta{font-size:13px}h1{font-size:clamp(34px,9vw,44px)}main{padding:38px 0 42px;gap:32px}}
+@media(max-width:520px){header,main,footer{width:89%}.brand{font-size:19px;gap:8px}.brand img{width:30px;height:30px}.cta{justify-content:center;width:100%;padding:14px 8px}figure img{border-radius:7px}.meta{font-size:13px}h1{font-size:clamp(34px,9vw,44px)}main{padding:38px 0 42px;gap:32px}}
 </style>
 </head>
 <body>
 <header>
 <div class="brand"><img alt="Biểu tượng ứng dụng" src="logo.svg" width="38" height="38">LumaScale</div>
-<a class="notes" href="https://github.com/Sanz2610/LumaScale/releases">Các phiên bản<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
 <main>
 <article>
@@ -51,7 +47,6 @@ details div{padding-top:10px}
 <figure><a href="lumascale.webp" aria-label="Phóng to ảnh giao diện LumaScale"><img src="lumascale.webp" width="1200" height="798" alt="Giao diện LumaScale với ảnh minh họa trước và sau, Nano Banana 3 Upscale đặt ở 4K."></a></figure>
 </main>
 <footer><span>LumaScale · Cần WebView2 trên Windows</span>
-<details><summary>Cách cài và cập nhật</summary><div>Mở file cài đặt đã tải. Bản PVL cần kết nối mạng và credit để xử lý bằng AI. Từ v0.3.0, ứng dụng tự kiểm tra phiên bản mới. Chọn <strong>Tải và cập nhật</strong> để cài đè và giữ lại thiết lập. Nếu đang dùng v0.2.0, hãy tải bộ cài mới một lần từ trang này.</div></details>
 </footer>
 <script>
 fetch('https://api.github.com/repos/Sanz2610/LumaScale/releases/latest').then(r=>r.ok?r.json():null).then(info=>{
